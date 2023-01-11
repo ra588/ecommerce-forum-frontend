@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { IProduct, Product } from 'src/models/product.model';
 import { AppServiceService } from '../app-service.service';
 
@@ -20,37 +20,38 @@ export class UpdateProductComponent implements OnInit {
     model: [null, [Validators.required]],
     currency: [null, [Validators.required]],
     price: [null, [Validators.required]],
-    categoryId:[]
+    categoryId: []
   });
-  constructor(private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) {}
+  constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) { }
   ngOnInit(): void {
     this.productId = this.route.snapshot.paramMap.get('id');
     console.log('-----this.productId----', this.productId);
     this.appServiceService.findProduct(this.productId).subscribe((response) => {
-        this.product = response;
-        console.log('----- this.product ----', this.product );
-        this.editForm.patchValue({
-            id: this.product.id,
-            name: this.product.name,
-            color: this.product.color,
-            size: this.product.size,
-            model: this.product.model,
-            currency: this.product.currency,
-            price: this.product.price,
-            categoryId: this.product.categoryId
-        });
-    }, (error)=>{
-        console.log('-------the product not found-------');
+      this.product = response;
+      console.log('----- this.product ----', this.product);
+      this.editForm.patchValue({
+        id: this.product.id,
+        name: this.product.name,
+        color: this.product.color,
+        size: this.product.size,
+        model: this.product.model,
+        currency: this.product.currency,
+        price: this.product.price,
+        categoryId: this.product.categoryId
+      });
+    }, (error) => {
+      console.log('-------the product not found-------');
 
     })
   }
   saveProduct() {
     const product = this.createFromForm();
     this.appServiceService.updateProduct(product).subscribe((response) => {
-        console.log('-------update product response-------', response);
+      console.log('-------update product response-------', response);
+      this.router.navigate(['/view-product']);
 
-    }, (error)=>{
-        console.log('------error -update product -------', error);
+    }, (error) => {
+      console.log('------error -update product -------', error);
 
     })
   }

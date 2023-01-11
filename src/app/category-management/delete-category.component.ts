@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AppServiceService } from '../app-service.service';
 
 @Component({
@@ -9,14 +9,15 @@ import { AppServiceService } from '../app-service.service';
 })
 export class DeleteCategoryComponent implements OnInit {
   categoryId: any;
-  constructor(private appServiceService: AppServiceService, private route: ActivatedRoute) {}
+  constructor(protected router: Router, private appServiceService: AppServiceService, private route: ActivatedRoute) { }
   ngOnInit(): void {
     this.categoryId = this.route.snapshot.paramMap.get('id');
   }
 
   deleteCategory() {
-    this.appServiceService.deleteCategory(+this.categoryId).subscribe((response) =>{
+    this.appServiceService.deleteCategory(+this.categoryId).subscribe((response) => {
       console.log('---------delete response', response);
+      this.router.navigate(['/view-category']);
     }, (error) => {
       console.log('-------error--delete ', error);
     })

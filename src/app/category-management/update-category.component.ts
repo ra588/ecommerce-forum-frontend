@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Category, ICategory } from 'src/models/category.model';
 import { AppServiceService } from '../app-service.service';
 
@@ -17,30 +17,30 @@ export class UpdateCategoryComponent implements OnInit {
     name: [null, [Validators.required]],
     description: []
   });
-  constructor(private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) {}
+  constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) { }
   ngOnInit(): void {
     this.categoryId = this.route.snapshot.paramMap.get('id');
     console.log('-----this.categoryId----', this.categoryId);
     this.appServiceService.findCategory(this.categoryId).subscribe((response) => {
-        this.category = response;
-        console.log('----- this.category ----', this.category );
-        this.editForm.patchValue({
-            id: this.category.id,
-            name: this.category.name,
-            description: this.category.description
-        });
-    }, (error)=>{
-        console.log('-------the category not found-------');
+      this.category = response;
+      console.log('----- this.category ----', this.category);
+      this.editForm.patchValue({
+        id: this.category.id,
+        name: this.category.name,
+        description: this.category.description
+      });
+    }, (error) => {
+      console.log('-------the category not found-------');
 
     })
   }
   saveCategory() {
     const category = this.createFromForm();
     this.appServiceService.updateCategory(category).subscribe((response) => {
-        console.log('-------update category response-------', response);
-
-    }, (error)=>{
-        console.log('------error -update category -------', error);
+      console.log('-------update category response-------', response);
+      this.router.navigate(['/view-category']);
+    }, (error) => {
+      console.log('------error -update category -------', error);
 
     })
   }
