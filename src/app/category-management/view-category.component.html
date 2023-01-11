@@ -1,0 +1,29 @@
+<h2>Categories Table</h2>
+<div class="table-wrapper">
+    <table class="fl-table">
+        <thead>
+        <tr>
+            <th>Category ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Actions</th>
+
+
+
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let category of categories">
+            <td>{{category.id}}</td>
+            <td>{{category.name}}</td>
+            <td>{{category.description}}</td>
+            <td>
+                <button class="button-33" role="button" [routerLink]="['/delete-category', category.id]">delete</button> &nbsp;
+                <button class="button-33" role="button" [routerLink]="['/update-category', category.id]">update</button>
+            </td>
+
+        </tr>
+        
+        <tbody>
+    </table>
+</div>

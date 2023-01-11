@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { ICategory } from 'src/models/category.model';
 import { IProduct } from 'src/models/product.model';
 
 @Injectable({
@@ -46,5 +47,34 @@ export class AppServiceService {
       categoryId: product.categoryId 
     });
     return this.http.post('/api/create-product/', body);
+  }
+
+
+  getCategories() {
+    return this.http.get('/api/categories');
+  }
+  deleteCategory(id: number) {
+    return this.http.delete('/api/delete-category/' + id);
+  }
+  findCategory(id: number) {
+    return this.http.get('/api/search-category-by-id/' + id);
+    
+  }
+
+  updateCategory(category: ICategory) {
+    const body = new Object({
+      id: category.id,
+      name: category.name,
+      description: category.description
+    });
+    return this.http.put('/api/update-category/' + category.id, body);
+  }
+
+  createCategory(category: ICategory) {
+    const body = new Object({
+      name: category.name,
+      description: category.description
+    });
+    return this.http.post('/api/create-category/', body);
   }
 }

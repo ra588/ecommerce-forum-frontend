@@ -12,6 +12,10 @@ import {  ReactiveFormsModule } from '@angular/forms';
 import { NavbarComponent } from './navbar/navbar.component';
 import { HomeComponent } from './home/home.component';
 import { ContactsComponent } from './contacts/contacts.component';
+import { DeleteCategoryComponent } from './category-management/delete-category.component';
+import { CreateCategoryComponent } from './category-management/create-category.component';
+import { UpdateCategoryComponent } from './category-management/update-category.component';
+import { ViewCategoryComponent } from './category-management/view-category.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -21,7 +25,11 @@ import { ContactsComponent } from './contacts/contacts.component';
     UpdateProductComponent,
     NavbarComponent,
     HomeComponent,
-    ContactsComponent
+    ContactsComponent,
+    CreateCategoryComponent,
+    DeleteCategoryComponent,
+    UpdateCategoryComponent,
+    ViewCategoryComponent
   ],
   imports: [
     BrowserModule,
