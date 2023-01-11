@@ -1,0 +1,40 @@
+<h2>Responsive Table</h2>
+<div class="table-wrapper">
+    <table class="fl-table">
+        <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>Model</th>
+            <th>Price</th>
+            <th>Currency</th>
+            <th>Order Count</th>
+            <th>Color</th>
+            <th>Size</th>
+            <th>Category ID</th>
+            <th>Actions</th>
+
+
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let product of products">
+            <td>{{product.id}}</td>
+            <td>{{product.name}}</td>
+            <td>{{product.model}}</td>
+            <td>{{product.price}}</td>
+            <td>{{product.currency}}</td>
+            <td>{{product.orderCount}}</td>
+            <td>{{product.color}}</td>
+            <td>{{product.size}}</td>
+            <td>{{product.categoryId}}</td>
+            <td>
+                <button class="button-33" role="button" [routerLink]="['/delete-product', product.id]">delete</button> &nbsp;
+                <button class="button-33" role="button" [routerLink]="['/create-product']">update</button>
+            </td>
+
+        </tr>
+        
+        <tbody>
+    </table>
+</div>
