@@ -7,7 +7,7 @@ import { AppServiceService } from '../app-service.service';
 @Component({
   selector: 'create-product',
   templateUrl: './create-product.component.html',
-  styleUrls: ['../app.component.scss']
+  styleUrls: ['../app-css.component.css']
 })
 export class CreateProductComponent implements OnInit {
   productId: any;

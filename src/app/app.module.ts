@@ -9,6 +9,9 @@ import { CreateProductComponent } from './product-management/create-product.comp
 import {HttpClientModule} from '@angular/common/http'
 import { UpdateProductComponent } from './product-management/update-product.component';
 import {  ReactiveFormsModule } from '@angular/forms';
+import { NavbarComponent } from './navbar/navbar.component';
+import { HomeComponent } from './home/home.component';
+import { ContactsComponent } from './contacts/contacts.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -16,6 +19,9 @@ import {  ReactiveFormsModule } from '@angular/forms';
     DeleteProductComponent,
     ViewProductComponent,
     UpdateProductComponent,
+    NavbarComponent,
+    HomeComponent,
+    ContactsComponent
   ],
   imports: [
     BrowserModule,

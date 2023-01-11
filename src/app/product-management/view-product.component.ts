@@ -6,7 +6,7 @@ import { AppServiceService } from '../app-service.service';
 @Component({
   selector: 'view-product',
   templateUrl: './view-product.component.html',
-  styleUrls: ['../app.component.scss']
+  styleUrls: ['../app-css.component.css']
 })
 export class ViewProductComponent implements OnInit {
   title = 'angular-frontend';
