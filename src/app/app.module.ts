@@ -7,17 +7,22 @@ import { ViewProductComponent } from './product-management/view-product.componen
 import { DeleteProductComponent } from './product-management/delete-product.component';
 import { CreateProductComponent } from './product-management/create-product.component';
 import {HttpClientModule} from '@angular/common/http'
+import { UpdateProductComponent } from './product-management/update-product.component';
+import {  ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     AppComponent,
     CreateProductComponent,
     DeleteProductComponent,
-    ViewProductComponent
+    ViewProductComponent,
+    UpdateProductComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    HttpClientModule
+    HttpClientModule,
+    ReactiveFormsModule
+
   ],
   providers: [],
   bootstrap: [AppComponent]

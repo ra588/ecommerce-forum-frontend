@@ -1,3 +1,60 @@
-<div>
-    this is create product screen
+<div class="container justify-content-center">
+    <div >
+      <h1>Create Product </h1>
+      <form   name="editForm" role="form" novalidate  [formGroup]="editForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" class="form-control" id="name"
+                 required
+                 name="name"  formControlName="name"
+                 >
+        </div>
+  <br>
+        <div class="form-group">
+          <label for="color">Color</label>
+          <input type="text" class="form-control" id="color"
+                name="color"  formControlName="color">
+        </div>
+        <br>
+        <div class="form-group">
+            <label for="size">Size</label>
+            <input type="text" class="form-control" id="size"
+                  name="size"  formControlName="size">
+        
+          </div>
+          <br>
+          <div class="form-group">
+            <label for="model">Model</label>
+            <input type="text" class="form-control" id="model"
+                  name="model"  formControlName="model">
+        
+          </div>
+          <br>
+          <div class="form-group">
+            <label for="price">Price</label>
+            <input type="text" class="form-control" id="Price"
+                  name="Price"  formControlName="price">
+        
+          </div>
+          <br>
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <input type="text" class="form-control" id="currency"
+                  name="currency"  formControlName="currency">
+        
+          </div>
+          <br>
+          <br>
+        <button type="submit" class="btn button-33" (click)="saveProduct()">Submit</button>
+  
+      
+  
+        <div>
+          <hr>
+        </div>
+      </form>
+    </div>
 </div>
+  
+  
+  

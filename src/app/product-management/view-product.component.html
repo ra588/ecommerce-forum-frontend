@@ -1,4 +1,4 @@
-<h2>Responsive Table</h2>
+<h2>Products Table</h2>
 <div class="table-wrapper">
     <table class="fl-table">
         <thead>
@@ -30,7 +30,7 @@
             <td>{{product.categoryId}}</td>
             <td>
                 <button class="button-33" role="button" [routerLink]="['/delete-product', product.id]">delete</button> &nbsp;
-                <button class="button-33" role="button" [routerLink]="['/create-product']">update</button>
+                <button class="button-33" role="button" [routerLink]="['/update-product', product.id]">update</button>
             </td>
 
         </tr>
