@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Category, ICategory } from 'src/models/category.model';
 import { AppServiceService } from '../app-service.service';
@@ -16,7 +16,7 @@ export class CreateCategoryComponent implements OnInit {
     name: [null, [Validators.required]],
     description: []
   });
-  constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) { }
+  constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: UntypedFormBuilder) { }
   ngOnInit(): void {
 
   }

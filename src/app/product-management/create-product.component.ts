@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IProduct, Product } from 'src/models/product.model';
 import { AppServiceService } from '../app-service.service';
@@ -21,7 +21,7 @@ export class CreateProductComponent implements OnInit {
     price: [null, [Validators.required]],
     categoryId: []
   });
-  constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) { }
+  constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: UntypedFormBuilder) { }
   ngOnInit(): void {
 
   }
