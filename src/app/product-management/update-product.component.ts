@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormBuilder, Validators } from '@angular/forms';
+import {  FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IProduct, Product } from 'src/models/product.model';
 import { AppServiceService } from '../app-service.service';
@@ -22,7 +22,7 @@ export class UpdateProductComponent implements OnInit {
     price: [null, [Validators.required]],
     categoryId: []
   });
-  constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: UntypedFormBuilder) { }
+  constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) { }
   ngOnInit(): void {
     this.productId = this.route.snapshot.paramMap.get('id');
     console.log('-----this.productId----', this.productId);
