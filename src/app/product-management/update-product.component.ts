@@ -14,12 +14,12 @@ export class UpdateProductComponent implements OnInit {
   product: IProduct;
   editForm = this.fb.group({
     id: [],
-    name: [null, [Validators.required]],
+    name: ['', [Validators.required]],
     color: [],
     size: [],
-    model: [null, [Validators.required]],
-    currency: [null, [Validators.required]],
-    price: [null, [Validators.required]],
+    model: ['', [Validators.required]],
+    currency: ['', [Validators.required]],
+    price: ['', [Validators.required]],
     categoryId: []
   });
   constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) { }

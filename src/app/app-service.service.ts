@@ -12,13 +12,13 @@ export class AppServiceService {
 
   
   getProducts() {
-    return this.http.get('/api/products');
+    return this.http.get('http://localhost:3000/products');
   }
   deleteProduct(id: number) {
-    return this.http.delete('/api/delete-product/' + id);
+    return this.http.delete('http://localhost:3000/delete-product/' + id);
   }
   findProduct(id: number) {
-    return this.http.get('/api/search-product-by-id/' + id);
+    return this.http.get('http://localhost:3000/search-product-by-id/' + id);
     
   }
 
@@ -33,7 +33,7 @@ export class AppServiceService {
       currency: product.currency,
       categoryId: product.categoryId 
     });
-    return this.http.put('/api/update-product/' + product.id, body);
+    return this.http.put('http://localhost:3000/update-product/' + product.id, body);
   }
 
   createProduct(product: IProduct) {
@@ -46,18 +46,18 @@ export class AppServiceService {
       currency: product.currency,
       categoryId: product.categoryId 
     });
-    return this.http.post('/api/create-product/', body);
+    return this.http.post('http://localhost:3000/create-product/', body);
   }
 
 
   getCategories() {
-    return this.http.get('/api/categories');
+    return this.http.get('http://localhost:3000/categories');
   }
   deleteCategory(id: number) {
-    return this.http.delete('/api/delete-category/' + id);
+    return this.http.delete('http://localhost:3000/delete-category/' + id);
   }
   findCategory(id: number) {
-    return this.http.get('/api/search-category-by-id/' + id);
+    return this.http.get('http://localhost:3000/search-category-by-id/' + id);
     
   }
 
@@ -67,7 +67,7 @@ export class AppServiceService {
       name: category.name,
       description: category.description
     });
-    return this.http.put('/api/update-category/' + category.id, body);
+    return this.http.put('http://localhost:3000/update-category/' + category.id, body);
   }
 
   createCategory(category: ICategory) {
@@ -75,6 +75,6 @@ export class AppServiceService {
       name: category.name,
       description: category.description
     });
-    return this.http.post('/api/create-category/', body);
+    return this.http.post('http://localhost:3000/create-category/', body);
   }
 }

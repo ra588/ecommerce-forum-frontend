@@ -14,7 +14,7 @@ export class UpdateCategoryComponent implements OnInit {
   category: ICategory;
   editForm = this.fb.group({
     id: [],
-    name: [null, [Validators.required]],
+    name: ['', [Validators.required]],
     description: []
   });
   constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) { }

@@ -11,15 +11,16 @@ import { AppServiceService } from '../app-service.service';
 })
 export class CreateProductComponent implements OnInit {
   productId: any;
+  x=1;
   editForm = this.fb.group({
-    id: [],
+    id: [++this.x],
     name: [null, [Validators.required]],
     color: [],
     size: [],
     model: [null, [Validators.required]],
     currency: [null, [Validators.required]],
     price: [null, [Validators.required]],
-    categoryId: []
+    categoryId: [1]
   });
   constructor(protected router: Router, private route: ActivatedRoute, private appServiceService: AppServiceService, private fb: FormBuilder) { }
   ngOnInit(): void {
